@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineTicket | Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="glass-panel auth-card fade-in">
+            <h2 class="auth-title" id="loginTitle">Login</h2>
+            <p class="auth-subtitle">Welcome back! Please enter your details.</p>
+
+            <form id="loginForm" action="/login" method="POST">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="example@mail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <div style="text-align: right; margin-bottom: 2rem;">
+                    <a href="/forgot-password" class="link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+
+                <div style="margin-top: 1rem;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Don't have an account? <a href="/register" class="link">Sign Up</a>
+                    </p>
+                </div>
+            </form>
+
+            <div style="margin-top: 1.5rem;">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Not the right role? <a href="/" class="link">Switch Role</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script>
+        // Simple logic to set title and destination based on role param
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role');
+        const title = document.getElementById('loginTitle');
+        const form = document.getElementById('loginForm');
+
+        if (role === 'admin') {
+            title.textContent = 'Admin Portal';
+        } else {
+            title.textContent = 'Viewer Login';
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Mock login redirection
+            if (role === 'admin') {
+                window.location.href = '/admin-panel';
+            } else {
+                window.location.href = '/user-panel';
+            }
+        });
+    </script> -->
+</body>
+
+</html>

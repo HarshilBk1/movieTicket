@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book <%= movieName %> - Movie Project</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar (Simplified) -->
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="/userPanel" class="logo">Cine<span class="text-primary">Book</span></a>
+            <div class="profile-menu">
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=User&background=e50914&color=fff" alt="Profile">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Section -->
+    <div class="booking-wrapper" style="background-image: url('<%= movieImage %>');">
+        <div class="booking-overlay"></div>
+
+        <div class="container booking-container">
+            <div class="glass-panel booking-card">
+                <div class="booking-grid">
+                    <!-- Left Side: Movie Info -->
+                    <div class="booking-info">
+                        <div class="poster-wrapper">
+                            <img src="<%= movieImage %>" alt="<%= movieName %>" class="booking-poster">
+                        </div>
+                        <h1 class="movie-booking-title">
+                            <%= movieName %>
+                        </h1>
+
+                        <div class="movie-meta-tags">
+                            <span class="meta-tag"><i class="fas fa-star text-primary"></i>
+                                <%= movieDetails.rating %>/5
+                            </span>
+                            <span class="meta-tag"><i class="fas fa-clock text-primary"></i>
+                                <%= movieDetails.duration %>
+                            </span>
+                        </div>
+                        <p class="movie-genre">
+                            <%= movieDetails.genre %>
+                        </p>
+                        <p class="movie-desc">
+                            <%= movieDetails.description %>
+                        </p>
+                    </div>
+
+                    <!-- Right Side: Selection -->
+                    <div class="booking-selection">
+                        <form action="/seats" method="GET">
+                            <!-- Hidden input for Movie Name (already in URL but good to keep) -->
+                            <input type="hidden" name="movie" value="<%= movieName %>">
+
+                            <h2 class="section-title">Select Date</h2>
+                            <div class="date-selector flex gap-2 mb-4">
+                                <!-- Date inputs as styled radios -->
+                                <% const dates=[ { day: "Today" , date: "07" , val: "2024-01-07" }, { day: "Tue" ,
+                                    date: "08" , val: "2024-01-08" }, { day: "Wed" , date: "09" , val: "2024-01-09" },{
+                                    day: "thu" , date: "10" , val: "2024-01-10" },{ day: "fri" , date: "11" ,
+                                    val: "2024-01-11" },{ day: "sat" , date: "12" , val: "2024-01-12" } ]; %>
+
+                                    <% dates.forEach((d, i)=> { %>
+                                        <label class="date-radio-wrapper">
+                                            <input type="radio" name="date" value="<%= d.val %>" <%=i===0 ? 'checked'
+                                                : '' %> hidden>
+                                            <div class="date-card">
+                                                <span class="day">
+                                                    <%= d.day %>
+                                                </span>
+                                                <span class="date">
+                                                    <%= d.date %>
+                                                </span>
+                                            </div>
+                                        </label>
+                                        <% }) %>
+                            </div>
+
+                            <h2 class="section-title">Select Show Time</h2>
+                            <div class="showtime-grid">
+                                <% shows.forEach((show, index)=> { %>
+                                    <label class="time-radio">
+                                        <input type="radio" name="time" value="<%= show.time %>" <%=index===0
+                                            ? 'checked' : '' %>>
+                                        <div class="time-card">
+                                            <div class="time-main">
+                                                <%= show.time %>
+                                            </div>
+                                            <div class="time-sub">
+                                                <%= show.type %> | <%= show.screen %>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <% }) %>
+                            </div>
+
+                            <div class="booking-summary mt-4">
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    Continue to Seats <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

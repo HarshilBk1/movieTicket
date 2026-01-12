@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Movie : - <%= movieName %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="/userPanel" class="logo">Cine<span class="text-primary">Book</span></a>
+            <div class="steps-indicator text-muted">
+                <span>Select Movie</span> <i class="fas fa-chevron-right text-sm"></i>
+                <span class="text-primary">Select Seats</span> <i class="fas fa-chevron-right text-sm"></i>
+                <span>Payment</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="seat-selection-wrapper">
+        <div class="container">
+            <div class="glass-panel seat-layout-container">
+                <!-- Screen -->
+                <div class="screen-container">
+                    <div class="screen  d-flex align-items-center">
+
+                        <h3>
+                            <%= movieName %>
+                                <br>
+                                <span>Time :<%= showTime %></span>
+                        </h3>
+
+                    </div>
+                    <p class="text-muted text-sm mt-2">Select your seats</p>
+                </div>
+
+                <!-- Seats -->
+                <div class="seats-grid">
+                    <% const rows=['A', 'B' , 'C' , 'D' , 'E' , 'F' , 'G' ]; const seatsPerRow=8; %>
+
+                        <% rows.forEach(row=> { %>
+                            <div class="seat-row">
+                                <span class="row-label">
+                                    <%= row %>
+                                </span>
+                                <div class="row-seats">
+                                    <% for(let i=1; i<=seatsPerRow; i++) { // Randomly disable some seats for realism
+                                        let status='available' ; %>
+                                        <div class="seat <%= status %>" data-seat="<%= row %><%= i %>"
+                                            onclick="toggleSeat(this)">
+                                            <%= i %>
+                                        </div>
+                                        <% } %>
+
+
+
+                                </div>
+                            </div>
+                            <% }) %>
+                </div>
+
+                <!-- Legend -->
+                <div class="seat-legend flex justify-center gap-4 mt-4">
+                    <div class="legend-item">
+                        <div class="seat available sm"></div> Available
+                    </div>
+                    <div class="legend-item">
+                        <div class="seat selected sm"></div> Selected
+                    </div>
+                    <div class="legend-item">
+                        <div class="seat sold sm"></div> Sold
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary Footer -->
+            <div class="booking-footer glass-panel">
+                <div class="flex justify-between items-center">
+                    <div class="selected-info">
+                        <h3 class="text-white">
+                            <%= movieName %>
+                        </h3>
+                        <p class="text-muted"><span id="seat-count">0</span> Seats Selected: <span id="seat-numbers"
+                                class="text-primary">None</span></p>
+                    </div>
+                    <div class="price-action flex items-center gap-4">
+                        <div class="total-price">
+                            <p class="text-muted text-sm">Total Ticket Price :</p>
+                            <h2 class="text-white">₹ <span id="total-price">0</span></h2>
+                        </div>
+                        <button class="btn btn-primary" onclick="proceedToPay()">
+                            Book Tickets
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedSeats = [];
+        const ticketPrice = 200;
+
+        function toggleSeat(element) {
+            if (element.classList.contains('sold')) return;
+
+            element.classList.toggle('selected');
+            const seatId = element.dataset.seat;
+
+            if (element.classList.contains('selected')) {
+                selectedSeats.push(seatId);
+            } else {
+                selectedSeats = selectedSeats.filter(id => id !== seatId);
+            }
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            document.getElementById('seat-count').innerText = selectedSeats.length;
+            document.getElementById('seat-numbers').innerText = selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None';
+            document.getElementById('total-price').innerText = selectedSeats.length * ticketPrice;
+        }
+
+        async function proceedToPay() {
+            if (selectedSeats.length === 0) {
+                alert('Please select at least one seat');
+                return;
+            }
+
+            const movieName = "<%= movieName %>";
+            const totalPrice = selectedSeats.length * ticketPrice;
+
+            try {
+                const response = await fetch('/confirmBooking', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        movieName,
+                        seats: selectedSeats,
+                        totalPrice
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert("Booking confirmed! Ticket details sent to your registered email.");
+                    window.location.href = '/userPanel';
+                } else {
+                    alert(data.message);
+                }
+
+            } catch (err) {
+                alert("Something went wrong");
+            }
+        }
+
+    </script>
+</body>
+
+</html>
